@@ -1,0 +1,76 @@
+/* site.css - estilos básicos para o projeto Escola */
+body {
+	font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	background-color: #f8f9fa;
+	color: #212529;
+}
+
+.container {
+	max-width: 960px;
+}
+
+/* Tabela */
+.table {
+	background-color: #fff;
+	border-radius: 4px;
+	box-shadow: 0 0 0.25rem rgba(0,0,0,0.03);
+}
+
+/* Cabeçalho da página */
+h2 {
+	margin-top: 0;
+	margin-bottom: 1rem;
+}
+
+/* Mensagens de operação */
+.operation-message {
+	padding: 0.5rem 0.75rem;
+	border-radius: 4px;
+	margin-top: 0.5rem;
+	display: inline-block;
+}
+
+	.operation-message.success {
+		background-color: #d1e7dd;
+		color: #0f5132;
+	}
+
+	.operation-message.error {
+		background-color: #f8d7da;
+		color: #842029;
+	}
+
+/* Footer */
+footer.footer {
+	padding: 1rem 0;
+	background: transparent;
+	color: #6c757d;
+}
+
+/* Form */
+.form-group {
+	margin-bottom: 1rem;
+}
+
+/* Botões */
+.btn {
+	min-width: 90px;
+}
+
+/* Pequenas utilidades */
+.text-muted-small {
+	font-size: 0.9rem;
+	color: #6c757d;
+}
+
+/* Responsividade: tornar tabelas scrolláveis em telas pequenas */
+.table-responsive {
+	overflow-x: auto;
+}
+
+/* Espaçamento para import form */
+#import-form {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+}

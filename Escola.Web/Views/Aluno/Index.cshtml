@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Escola.Domain.Entities.Aluno>
+@{
+    var prof = (Escola.Domain.Entities.Professor)ViewBag.Professor;
+    Layout = "_Layout";
+}
+<h2>Alunos do Professor: @prof.Nome</h2>
+<p>
+    <a class="btn btn-secondary" href="@Url.Action("Index", "Professor")">Voltar</a>
+</p>
+
+<table class="table" id="alunos-table">
+    <thead><tr><th>Nome</th><th>Mensalidade</th><th>Data de Vencimento</th><th>Ações</th></tr></thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr data-aluno-id="@a.Id">
+                <td>@a.Nome</td>
+                <td>@string.Format(new System.Globalization.CultureInfo("pt-BR"), "R$ {0:N2}", a.Mensalidade)</td>
+                <td>@a.DataVencimento.ToString("dd/MM/yyyy")</td>
+                <td><button class="btn btn-sm btn-danger btn-delete" data-id="@a.Id">Excluir</button></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+<h4>Importar alunos</h4>
+<form id="import-form" enctype="multipart/form-data">
+    <input type="file" id="import-file" name="file" accept=".txt" />
+    <button id="btn-import" type="button" class="btn btn-primary">Importar</button>
+    <span id="import-message" class="text-danger"></span>
+</form>
+
+@section Scripts {
+    <script src="~/js/aluno-list.js"></script>
+    <script>
+        window.escola = window.escola || {};
+        window.escola.routes = {
+            deleteUrl: '@Url.Action("Delete", "Aluno")',
+            importUrl: '@Url.Action("Import", "Aluno", new { professorId = prof.Id })'
+        };
+    </script>
+}

@@ -1,0 +1,24 @@
+﻿@model IEnumerable<Escola.Domain.Entities.Professor>
+@{
+    Layout = "_Layout";
+}
+<h2>Professores</h2>
+<p>
+    <a class="btn btn-primary" href="@Url.Action("Create", "Professor")">Cadastrar Professor</a>
+</p>
+<table class="table">
+    <thead>
+        <tr><th>Nome</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Nome</td>
+                <td>
+                    <a class="btn btn-sm btn-info" href="@Url.Action("Index", "Aluno", new { professorId = p.Id })">Lista de Alunos</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
